@@ -9,8 +9,8 @@ const TODAY = '2026-12-24'
 const days = (from: number, kg: number) => [0, 2, 4].map((i) => ({ date: addDays(TODAY, from + i), kg }))
 
 describe('metas', () => {
-  it('reproduce las metas aprobadas', () => {
-    expect(suggestTargets(2073, 92.5, 'bajar')).toEqual({ kcal: 1725, protein: 150, carbs: 158, fat: 55 })
+  it('calcula las metas para bajar grasa', () => {
+    expect(suggestTargets(2000, 90, 'bajar')).toEqual({ kcal: 1650, protein: 145, carbs: 144, fat: 55 })
   })
   it('no baja del mínimo', () => {
     expect(suggestTargets(1600, 60, 'bajar').kcal).toBe(1500)

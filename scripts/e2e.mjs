@@ -20,9 +20,9 @@ const shot = (name) => shots && page.screenshot({ path: `${shots}/${name}.png` }
 const button = (name) => page.getByRole('button', { name, exact: true })
 
 await page.goto(url)
-await page.getByLabel('Calorías de mantenimiento').fill('2073')
-await page.getByLabel('Peso').fill('92.5')
-assert.equal(await page.getByLabel('Calorías', { exact: false }).nth(1).inputValue(), '1725')
+await page.getByLabel('Calorías de mantenimiento').fill('2000')
+await page.getByLabel('Peso').fill('90')
+assert.equal(await page.getByLabel('Calorías', { exact: false }).nth(1).inputValue(), '1650')
 await button('Empezar').click()
 await page.getByText('kcal restantes').waitFor()
 
@@ -39,7 +39,7 @@ await button('Agregar').click()
 await page.getByText('Alimento de prueba agregado').waitFor()
 await shot('agregar')
 await page.getByRole('link', { name: '‹ Listo' }).click()
-await page.getByText('1,425').waitFor()
+await page.getByText('1,350').waitFor()
 
 // Search finds it, a second portion goes to dinner.
 await page.locator('a[href="#/agregar/cena"]').click()
@@ -49,7 +49,7 @@ await page.getByRole('button', { name: /Alimento de prueba/ }).click()
 await button('Más').click()
 await button('Agregar').click()
 await page.getByRole('link', { name: '‹ Listo' }).click()
-await page.getByText('975').waitFor()
+await page.getByText('900').waitFor()
 await shot('hoy')
 
 // Recipe built from that food.
@@ -65,7 +65,7 @@ await page.getByText('75 kcal').waitFor()
 
 // Weight entry draws the chart.
 await page.getByRole('link', { name: 'Progreso' }).click()
-await page.getByLabel('Peso').fill('92.5')
+await page.getByLabel('Peso').fill('90')
 await button('Guardar peso').click()
 await page.getByRole('img', { name: 'Evolución del peso en kilogramos' }).waitFor()
 await shot('progreso')
@@ -75,7 +75,7 @@ await page.getByRole('link', { name: 'Hoy' }).click()
 await page.evaluate(() => navigator.serviceWorker.ready)
 await context.setOffline(true)
 await page.reload()
-await page.getByText('975').waitFor()
+await page.getByText('900').waitFor()
 await context.setOffline(false)
 
 // Export, delete a meal, import: the meal comes back.
@@ -88,12 +88,12 @@ await shot('ajustes')
 await page.getByRole('link', { name: 'Hoy' }).click()
 await page.locator('.list button').first().click()
 await button('Borrar').click()
-await page.getByText('1,275').waitFor()
+await page.getByText('1,200').waitFor()
 await page.getByRole('link', { name: 'Ajustes' }).click()
 await page.locator('input[type=file]').setInputFiles(backup)
 await page.getByText('Respaldo restaurado.').waitFor()
 await page.getByRole('link', { name: 'Hoy' }).click()
-await page.getByText('975').waitFor()
+await page.getByText('900').waitFor()
 
 // Built-in foods and the suggested menu.
 await page.locator('a[href="#/agregar/almuerzo"]').click()
