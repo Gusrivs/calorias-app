@@ -20,7 +20,7 @@ type Props = {
 export default function FoodSheet({ food, initial, confirmLabel, onConfirm, onClose, favorite, onToggleFavorite, onDelete }: Props) {
   const options = [...food.portions, GRAMS]
   // Reopen an entry in the measure it was logged with, when that measure still exists.
-  const found = initial ? food.portions.findIndex((p) => initial.portionLabel.endsWith(p.label)) : -1
+  const found = initial ? food.portions.findIndex((p) => initial.portionLabel.split(' × ')[1] === p.label) : -1
   const [index, setIndex] = useState(initial ? (found >= 0 ? found : options.length - 1) : 0)
   const [qty, setQty] = useState(() => {
     if (initial) {

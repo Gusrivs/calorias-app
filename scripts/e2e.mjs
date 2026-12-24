@@ -95,8 +95,37 @@ await page.getByText('Respaldo restaurado.').waitFor()
 await page.getByRole('link', { name: 'Hoy' }).click()
 await page.getByText('975').waitFor()
 
+// Built-in foods and the suggested menu.
+await page.locator('a[href="#/agregar/almuerzo"]').click()
+await page.getByPlaceholder('Frijoles, tortilla, pollo…').fill('pupusa')
+await page.getByRole('button', { name: /Pupusa revuelta/ }).click()
+await shot('porcion')
+await button('Agregar').click()
+await page.getByRole('link', { name: '‹ Listo' }).click()
+await page.getByRole('button', { name: /^Pupusa revuelta/ }).waitFor()
+
+// Barcode typed by hand (no camera here); the product service is faked so the test runs offline.
+await context.route('https://world.openfoodfacts.org/**', (route) =>
+  route.fulfill({
+    headers: { 'access-control-allow-origin': '*' },
+    json: { status: 1, product: { product_name: 'Producto escaneado', nutriments: { 'energy-kcal_100g': 400, proteins_100g: 10, carbohydrates_100g: 60, fat_100g: 13 } } },
+  }),
+)
+await page.locator('a[href="#/agregar/refaccion"]').click()
+await button('Escanear').click()
+await page.getByPlaceholder('Código de barras').fill('12345678')
+await page.getByRole('button', { name: 'Buscar' }).last().click()
+await page.getByRole('dialog', { name: 'Producto escaneado' }).waitFor()
+await page.getByRole('button', { name: 'Cerrar' }).click()
+await page.getByRole('link', { name: '‹ Listo' }).click()
+
 await page.getByRole('link', { name: 'Menú' }).click()
+await button('Lunes').click()
 await shot('menu')
+await page.getByRole('button', { name: /^Registrar en/ }).first().click()
+await button('✓ Registrado').waitFor()
+await page.getByRole('link', { name: 'Hoy' }).click()
+await page.getByRole('button', { name: /^Huevos picados/ }).waitFor()
 
 assert.deepEqual(errors, [])
 await browser.close()

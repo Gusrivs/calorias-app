@@ -19,3 +19,12 @@ npm run dev
 npm test
 npm run build && npm run e2e
 ```
+
+## Datos de alimentos
+
+- Tabla de Composición de Alimentos de Centroamérica, INCAP/OPS, 2.ª edición (© INCAP). Se incluye solo una selección, con su código.
+- USDA FoodData Central (dominio público) para lo que la tabla no trae.
+- Productos empacados: Open Food Facts (ODbL), consultado al escanear.
+- Los platos preparados y los gramos de cada medida casera son estimaciones.
+
+`src/data/foods.json` se genera con `python3 scripts/build_foods.py tca.txt`, donde `tca.txt` es la tabla convertida con `pdftotext -layout`.

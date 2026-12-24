@@ -26,7 +26,7 @@ export function parseProduct(barcode: string, json: any): Lookup {
 
   const portions: Portion[] = []
   const serving = num(p.serving_quantity)
-  if (serving) portions.push({ label: `1 porción${p.serving_size ? ` (${p.serving_size})` : ''}`, grams: serving })
+  if (serving) portions.push({ label: `porción${p.serving_size ? ` (${p.serving_size})` : ''}`, grams: serving })
   return {
     status: 'found',
     food: {

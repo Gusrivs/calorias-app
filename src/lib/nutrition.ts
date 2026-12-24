@@ -59,7 +59,7 @@ export function recipeToFood(r: Recipe): Food {
     name: r.name,
     category: 'Mis platos',
     per100: scale(total, (100 * 100) / grams),
-    portions: [{ label: '1 porción', grams: grams / (r.servings || 1) }],
+    portions: [{ label: 'porción', grams: grams / (r.servings || 1) }],
     source: 'Mis platos',
     estimate: r.items.some((i) => i.estimate),
   }

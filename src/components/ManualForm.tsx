@@ -19,7 +19,7 @@ export default function ManualForm({ name = '', barcode, onSaved }: { name?: str
       barcode,
       category: 'Mis alimentos',
       per100: scale({ kcal: kcal!, protein: protein!, carbs: carbs!, fat: fat! }, (100 * 100) / grams!),
-      portions: [{ label: '1 porción', grams: grams! }],
+      portions: [{ label: 'porción', grams: grams! }],
       source: 'Manual',
     }
     await db.foods.put(food)
