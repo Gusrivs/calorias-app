@@ -147,6 +147,7 @@ function Form({ type, date, last, history, weightKg, onSaved }: FormProps) {
               </button>
             ))}
           </div>
+          {type === 'hiit' && <p className="muted small">“Intensa” es para rutinas tipo Tabata, con burpees y saltos a tope.</p>}
           <p className="preview">{valid ? `≈ ${fmt(kcal)} kcal quemadas` : 'Completa los datos.'}</p>
           <p className="muted small">Es una estimación con {fmt(weightKg)} kg de peso. No cambia tu meta de comida.</p>
           <button className="primary" disabled={!valid} onClick={save}>

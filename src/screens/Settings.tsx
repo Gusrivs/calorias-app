@@ -68,7 +68,7 @@ export default function SettingsScreen({ settings }: { settings: Settings }) {
         <p>Cada alimento muestra su fuente. Los platos marcados como “estimados” se calculan a partir de sus ingredientes.</p>
         <p>Alimentos: Tabla de Composición de Alimentos de Centroamérica, INCAP/OPS (2.ª ed.), y USDA FoodData Central. Los gramos de cada medida casera son aproximados.</p>
         <p>Productos empacados: Open Food Facts, licencia ODbL.</p>
-        <p>Calorías quemadas: estimación con los MET del Compendium of Physical Activities 2024 (HIIT se aproxima con circuito).</p>
+        <p>Calorías quemadas: estimación con los MET del Compendium of Physical Activities 2024.</p>
         <p>Esta app no sustituye la orientación de un nutricionista o médico.</p>
       </div>
     </>

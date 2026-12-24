@@ -1,10 +1,11 @@
 import type { ExerciseSets, Intensity, Weight, WorkoutType } from '../types'
 
-/** MET values from the 2024 Adult Compendium of Physical Activities. HIIT uses circuit training as a stand-in. */
+/** MET values from the 2024 Adult Compendium, pacompendium.com/conditioning-exercise
+ * (02048/02049 elliptical, 02054/02050 weights, 02210/02214 high intensity interval exercise). */
 export const MET: Record<WorkoutType, Record<Intensity, number>> = {
   eliptica: { moderada: 5.0, intensa: 9.0 },
   pesas: { moderada: 3.5, intensa: 6.0 },
-  hiit: { moderada: 6.5, intensa: 7.5 },
+  hiit: { moderada: 7.0, intensa: 11.0 },
 }
 
 /** Hevy's shared text has no duration, so it is estimated from the number of sets. */
