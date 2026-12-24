@@ -10,6 +10,7 @@ import type { Settings } from '../types'
 export default function Progress({ settings }: { settings: Settings }) {
   const weights = useLiveQuery(() => db.weights.orderBy('date').toArray(), []) ?? []
   const week = useLiveQuery(() => db.log.where('date').between(addDays(todayISO(), -6), todayISO(), true, true).toArray(), []) ?? []
+  const workouts = useLiveQuery(() => db.workouts.where('date').between(addDays(todayISO(), -6), todayISO(), true, true).toArray(), []) ?? []
   const [kg, setKg] = useState('')
   const [date, setDate] = useState(todayISO)
   const n = parseNum(kg)
@@ -105,6 +106,18 @@ export default function Progress({ settings }: { settings: Settings }) {
           </p>
         ) : (
           <p className="muted">Todavía no hay comidas registradas.</p>
+        )}
+      </div>
+
+      <div className="card">
+        <h3>Ejercicio, últimos 7 días</h3>
+        {workouts.length ? (
+          <p>
+            {workouts.length} {workouts.length === 1 ? 'sesión' : 'sesiones'} · {fmt(workouts.reduce((a, w) => a + w.minutes, 0))} min · ≈{' '}
+            {fmt(workouts.reduce((a, w) => a + w.kcal, 0))} kcal
+          </p>
+        ) : (
+          <p className="muted">Todavía no hay sesiones registradas.</p>
         )}
       </div>
     </>

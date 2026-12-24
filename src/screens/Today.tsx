@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
+import ExerciseCard from '../components/ExerciseCard'
 import FoodSheet from '../components/FoodSheet'
 import { fmt, MacroLine, Sheet } from '../components/ui'
 import { useCatalog } from '../lib/catalog'
@@ -95,6 +96,8 @@ export default function Today({ date, setDate, settings }: { date: string; setDa
           </section>
         )
       })}
+
+      <ExerciseCard date={date} />
 
       {editing && (
         <FoodSheet

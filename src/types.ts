@@ -47,3 +47,23 @@ export type Settings = {
   targetsChangedAt: string
   favorites: string[]
 }
+
+export type WorkoutType = 'hiit' | 'eliptica' | 'pesas'
+export type Intensity = 'moderada' | 'intensa'
+export type ExerciseSets = { name: string; sets: string[] }
+
+/** kcal is an estimate, stored with the body weight used so history stays as logged. */
+export type Workout = {
+  id: string
+  date: string
+  type: WorkoutType
+  name: string
+  minutes: number
+  intensity: Intensity
+  percent?: number
+  time?: string
+  exercises?: ExerciseSets[]
+  weightKg: number
+  kcal: number
+  createdAt: number
+}

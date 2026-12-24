@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { todayISO } from './lib/dates'
 import { db } from './lib/db'
 import Add from './screens/Add'
+import Exercise from './screens/Exercise'
 import MenuScreen from './screens/Menu'
 import Onboarding from './screens/Onboarding'
 import Progress from './screens/Progress'
@@ -49,6 +50,19 @@ export default function App() {
 
   const tab = TABS.some((t) => t.path === screen) ? screen : 'hoy'
   if (screen === 'agregar') return <Add date={date} meal={(arg as MealId) || 'desayuno'} settings={settings} />
+
+  if (screen === 'ejercicio') {
+    return (
+      <Exercise
+        date={date}
+        settings={settings}
+        onSaved={(d) => {
+          setDate(d)
+          go('hoy')
+        }}
+      />
+    )
+  }
 
   return (
     <>

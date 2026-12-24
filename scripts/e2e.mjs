@@ -70,6 +70,43 @@ await button('Guardar peso').click()
 await page.getByRole('img', { name: 'Evolución del peso en kilogramos' }).waitFor()
 await shot('progreso')
 
+// Exercise: the three kinds are logged and the food budget does not move.
+await page.getByRole('link', { name: 'Hoy' }).click()
+const logExercise = async (fill) => {
+  await page.getByRole('link', { name: '+ Registrar' }).click()
+  await fill()
+  await button('Guardar ejercicio').click()
+  await page.getByText('kcal restantes').waitFor()
+}
+await logExercise(async () => {
+  await page.getByLabel('Duración del video').fill('20')
+  await page.getByLabel('Completado').fill('80')
+})
+await logExercise(async () => {
+  await button('Elíptica').click()
+  await page.getByLabel('Duración').fill('30')
+  await page.getByText('≈ 189 kcal quemadas').waitFor()
+})
+const hevy = 'Push\nlunes, 5 de ene de 2026 a las 7:05 p. m.\n\nPress de Banca (Barra)\nSerie 1: 40 kg x 10\nSerie 2: 42.5 kg x 8\n\n@hevyapp'
+await page.getByRole('link', { name: '+ Registrar' }).click()
+await button('Gym').click()
+await page.getByLabel('Pega aquí el texto de Hevy').fill(hevy)
+await page.getByText('1 ejercicio · 2 series').waitFor()
+await shot('hevy')
+await button('Guardar ejercicio').click()
+// Saved on the date written in the text.
+await page.getByRole('button', { name: /^Push/ }).waitFor()
+await page.getByRole('link', { name: '+ Registrar' }).click()
+await button('Gym').click()
+await page.getByLabel('Pega aquí el texto de Hevy').fill(hevy)
+await page.getByText('Ya registraste esta sesión').waitFor()
+await page.getByRole('link', { name: '‹ Volver' }).click()
+for (let i = 0; i < 400 && !(await button('Día siguiente').isDisabled()); i++) await button('Día siguiente').click()
+await page.getByRole('button', { name: /^Elíptica/ }).waitFor()
+await page.getByText('900', { exact: true }).waitFor()
+await page.getByRole('heading', { name: 'Ejercicio' }).scrollIntoViewIfNeeded()
+await shot('ejercicio')
+
 // Works offline after the service worker takes over.
 await page.getByRole('link', { name: 'Hoy' }).click()
 await page.evaluate(() => navigator.serviceWorker.ready)
@@ -84,6 +121,7 @@ const download = page.waitForEvent('download')
 await button('Exportar datos').click()
 const backup = await (await download).path()
 assert.equal(JSON.parse(readFileSync(backup, 'utf8')).log.length, 2)
+assert.equal(JSON.parse(readFileSync(backup, 'utf8')).workouts.length, 3)
 await shot('ajustes')
 await page.getByRole('link', { name: 'Hoy' }).click()
 await page.locator('.list button').first().click()

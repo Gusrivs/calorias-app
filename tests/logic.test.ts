@@ -83,6 +83,19 @@ describe('respaldo', () => {
     expect(await db.log.count()).toBe(1)
     expect((await db.weights.get(TODAY))?.kg).toBe(90)
   })
+  it('acepta un respaldo anterior, sin ejercicios', async () => {
+    const v1 = parseBackup(JSON.stringify({ app: 'mi-dieta', version: 1, log: [], foods: [], recipes: [], weights: [] }))
+    expect(v1.workouts).toEqual([])
+    await importData(v1)
+    expect(await db.workouts.count()).toBe(0)
+  })
+  it('incluye los ejercicios', async () => {
+    await db.workouts.add({ id: 'w', date: TODAY, type: 'hiit', name: 'HIIT', minutes: 20, intensity: 'moderada', percent: 80, weightKg: 80, kcal: 123, createdAt: 1 })
+    const text = JSON.stringify(await exportData())
+    await db.workouts.clear()
+    await importData(parseBackup(text))
+    expect((await db.workouts.get('w'))?.kcal).toBe(123)
+  })
   it('rechaza archivos ajenos o dañados', () => {
     expect(() => parseBackup('no es json')).toThrow()
     expect(() => parseBackup('{"app":"otra"}')).toThrow()
