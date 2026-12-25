@@ -7,6 +7,15 @@ App web instalable (PWA) para registrar comidas, calorías y macros, con comida 
 - **iPhone:** abre la página en Safari → Compartir → **Agregar a inicio**.
 - **Android:** abre la página en Chrome → menú → **Instalar app**.
 
+## Registrar desde una foto
+
+En **Agregar → Manual → Pegar JSON** se puede pegar el análisis que dé un asistente de IA sobre la foto del plato:
+
+```json
+{ "items": [ { "alimento": "Arroz", "peso_promedio_g": 140, "calorias_kcal": 185,
+  "carbohidratos_g": 39, "proteina_g": 3.5, "grasas_g": 1.5 } ] }
+```
+
 ## Publicación
 
 Cada push a `main` corre las pruebas y publica en GitHub Pages. Solo una vez: **Settings → Pages → Source: GitHub Actions**.

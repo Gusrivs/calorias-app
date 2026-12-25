@@ -6,15 +6,19 @@ import { fetchProduct, type Lookup } from '../lib/openfoodfacts'
 import type { Food, Item, Settings } from '../types'
 import FoodSheet from './FoodSheet'
 import ManualForm from './ManualForm'
+import PlateImport from './PlateImport'
 import Scanner from './Scanner'
 import { fmt } from './ui'
 
 type Mode = 'buscar' | 'escanear' | 'manual'
 
-export default function FoodPicker({ settings, confirmLabel, onPick }: { settings: Settings; confirmLabel: string; onPick: (item: Item) => void }) {
+type Props = { settings: Settings; confirmLabel: string; canSaveDish?: boolean; onPick: (items: Item[]) => void }
+
+export default function FoodPicker({ settings, confirmLabel, canSaveDish, onPick }: Props) {
   const catalog = useCatalog()
   const [mode, setMode] = useState<Mode>('buscar')
   const [query, setQuery] = useState('')
+  const [pasting, setPasting] = useState(false)
   const [selected, setSelected] = useState<Food | null>(null)
   const recent = useLiveQuery(() => db.log.orderBy('createdAt').reverse().limit(60).toArray(), [])
 
@@ -97,7 +101,19 @@ export default function FoodPicker({ settings, confirmLabel, onPick }: { setting
       )}
 
       {mode === 'escanear' && <Barcode onFood={setSelected} />}
-      {mode === 'manual' && <ManualForm onSaved={setSelected} />}
+      {mode === 'manual' && (
+        <>
+          <div className="chips">
+            <button className={pasting ? 'chip' : 'chip on'} onClick={() => setPasting(false)}>
+              Escribir datos
+            </button>
+            <button className={pasting ? 'chip on' : 'chip'} onClick={() => setPasting(true)}>
+              Pegar JSON
+            </button>
+          </div>
+          {pasting ? <PlateImport canSaveDish={canSaveDish} onPick={onPick} /> : <ManualForm onSaved={setSelected} />}
+        </>
+      )}
 
       {selected && (
         <FoodSheet
@@ -108,7 +124,7 @@ export default function FoodPicker({ settings, confirmLabel, onPick }: { setting
           onClose={() => setSelected(null)}
           onConfirm={(item) => {
             setSelected(null)
-            onPick(item)
+            onPick([item])
           }}
         />
       )}

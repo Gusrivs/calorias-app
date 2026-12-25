@@ -56,6 +56,7 @@ input { font: inherit; color: inherit; background: none; border: 0; outline: 0; 
 .list li { border-bottom: 1px solid var(--line); }
 .list li:last-child { border-bottom: 0; }
 .list li > button { width: 100%; flex-direction: column; align-items: flex-start; gap: 0; text-align: left; padding: 8px 0; }
+.list li.stack { display: flex; flex-direction: column; padding: 8px 0; }
 .plain { margin: 0; padding-left: 18px; }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; }
 .chip { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; font-size: .9rem; }

@@ -50,8 +50,8 @@ function Editor({ recipe, settings, onDone }: { recipe: Recipe; settings: Settin
         <FoodPicker
           settings={settings}
           confirmLabel="Agregar ingrediente"
-          onPick={(item) => {
-            setItems((l) => [...l, item])
+          onPick={(added) => {
+            setItems((l) => [...l, ...added])
             setAdding(false)
           }}
         />

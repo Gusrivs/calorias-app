@@ -31,9 +31,11 @@ export default function Add({ date, meal, settings }: { date: string; meal: Meal
       <FoodPicker
         settings={settings}
         confirmLabel="Agregar"
-        onPick={async (item) => {
-          await db.log.add({ ...item, id: newId(), date, meal: current, createdAt: Date.now() })
-          setAdded(`${item.name} agregado`)
+        canSaveDish
+        onPick={async (items) => {
+          const now = Date.now()
+          await db.log.bulkAdd(items.map((item, i) => ({ ...item, id: newId(), date, meal: current, createdAt: now + i })))
+          setAdded(items.length === 1 ? `${items[0].name} agregado` : `${items.length} alimentos agregados`)
         }}
       />
     </main>
